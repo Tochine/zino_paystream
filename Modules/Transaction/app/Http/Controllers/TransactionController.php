@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Transaction\Http\Controllers;
+namespace Modules\Transaction\App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
