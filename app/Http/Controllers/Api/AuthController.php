@@ -15,6 +15,7 @@ class AuthController extends Controller
     public function __construct(private UserService $userService) {}
     public function register(Request $request): JsonResponse
     {
+        // dd($request->all());
         $validator = Validator::make($request->all(), [
             'name'          => ['required', 'string', 'max:255'],
             'email'         => ['required', 'email', 'unique:users,email'],
@@ -31,11 +32,16 @@ class AuthController extends Controller
         $data = $validator->validated();
 
         try {
-            $user = $this->$userService->createUser($data);
+            $user = $this->userService->createUser($data);
+
+            $token = $user->createToken('auth_token', ['*'], now()->addDays(30))->plainTextToken;
+
+            $user->refresh();
 
             return response()->json([
                 'message' => 'User registered successfully',
                 'user'    => $user,
+                'token'   => $token,
             ], 201); 
         } catch (Exception $e) {
             return response()->json([

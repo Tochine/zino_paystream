@@ -23,13 +23,7 @@ class UserService
             'name'          => $data['name'],
             'email'         => $data['email'],
             'password'      => Hash::make($data['password']),
-            'role'          => 'business',
-            'business_name' => $data['business_name'] ?? null,
         ]);
-
-        $token = $user->createToken('auth_token', ['*'], now()->addDays(30))->plainTextToken;
-
-        $user->refresh();
 
         return $user;
     }

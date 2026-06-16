@@ -2,20 +2,45 @@
 
 namespace Modules\Notification\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use Nwidart\Modules\Support\ModuleServiceProvider;
+use Illuminate\Console\Scheduling\Schedule;
 
-class NotificationServiceProvider extends ServiceProvider
+class NotificationServiceProvider extends ModuleServiceProvider
 {
     /**
-     * Register the service provider.
+     * The name of the module.
      */
-    public function register(): void {}
+    protected string $name = 'Notification';
 
     /**
-     * Get the services provided by the provider.
+     * The lowercase version of the module name.
      */
-    public function provides(): array
-    {
-        return [];
-    }
+    protected string $nameLower = 'notification';
+
+    /**
+     * Command classes to register.
+     *
+     * @var string[]
+     */
+    // protected array $commands = [];
+
+    /**
+     * Provider classes to register.
+     *
+     * @var string[]
+     */
+    protected array $providers = [
+        EventServiceProvider::class,
+        RouteServiceProvider::class,
+    ];
+
+    /**
+     * Define module schedules.
+     * 
+     * @param $schedule
+     */
+    // protected function configureSchedules(Schedule $schedule): void
+    // {
+    //     $schedule->command('inspire')->hourly();
+    // }
 }
