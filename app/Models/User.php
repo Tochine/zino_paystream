@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\Notification\Events\UserCreated;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Wallet\Models\Wallet;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]

@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\Rules\Unique;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Response;
+
 
 
 class AuthController extends Controller

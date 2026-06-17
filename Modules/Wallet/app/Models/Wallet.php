@@ -1,17 +1,21 @@
 <?php
 
-namespace App\Models;
+namespace Modules\Wallet\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+// use Modules\Wallet\Database\Factories\WalletFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\User;
 
 #[Fillable(['user_id', 'currency', 'holder_type', 'balance', 'ledger_balance', 'is_active'])]
 class Wallet extends Model
 {
-    use HasUuids, SoftDeletes;
+    use HasFactory, HasUuids, SoftDeletes;
+
     protected function casts(): array
     {
         return [

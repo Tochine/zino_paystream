@@ -1,8 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Transaction\Http\Controllers\TransactionController;
+use Modules\Transaction\Http\Controllers\Api\TransactionController;
 
-Route::middleware(['auth:sanctum'])->prefix('v1')->group(function () {
-    Route::apiResource('transactions', TransactionController::class)->names('transaction');
+Route::prefix('v1')->group(function() {
+
+    Route::middleware(['auth:sanctum'])->group(function() {
+        // Transactions
+        Route::post('/transactions', [TransactionController::class, 'store']);
+    });
 });

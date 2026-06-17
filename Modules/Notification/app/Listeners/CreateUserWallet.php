@@ -5,7 +5,7 @@ namespace Modules\Notification\Listeners;
 use Modules\Notification\Events\UserCreated;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use App\Services\WalletService;
+use Modules\Wallet\Services\WalletService;
 
 class CreateUserWallet
 {
@@ -20,12 +20,6 @@ class CreateUserWallet
     public function handle(UserCreated $event): void 
     {
         $user = $event->user;
-
-        // Create the user's starting wallet
-        // $wallet = $user->wallet()->create([
-        //     'balance' => 0.00,
-        //     'currency' => 'NGN',
-        // ]);
 
         // Use the WalletService to get or create the user's default NGN wallet
         $wallet = $this->walletService->getOrCreateWallet($user, 'NGN');
